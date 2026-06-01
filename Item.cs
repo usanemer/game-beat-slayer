@@ -46,7 +46,7 @@ namespace ItemSpace
     public class ItemCreator
     {
         /// <summary>
-        /// ID로 아이템 생성
+        /// ID로 아이템 객체를 생성하는 함수
         /// </summary>
         public Item ItemCreate(int ID)
         {
@@ -58,7 +58,7 @@ namespace ItemSpace
             }
             return new NoneItem();
         }
-
+        //아이템 클래스
         public class BrockenSword : Item
         {
 
@@ -136,20 +136,3 @@ namespace ItemSpace
 
     }
 }
-/*기본 폼
-class Itemname : Item
-{
-    public Itemname()
-    {
-        ID = 0;//0~10 weaponID
-        name = "Itemname";
-        discription = "Itemname";
-        itemClass = ItemClass;
-        price = 1;
-    }
-
-    public override void BattleStart(ref Status status) { }
-    public override void OnEquip(ref Status status) { }
-    public override void FrameEnd(ref Status status) { }
-    public override void BattleEnd(ref Status status) { }
-}*/

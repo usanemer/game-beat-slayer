@@ -6,9 +6,9 @@ using UnityEngine.UI;
 using TimeTableSpace;
 
 /// <summary>
-/// 플레이어 객체와 전투 매니저와의 상호작용을 위한 인터페이스가 구현되어있다.<br/>
-/// [개선이 필요한 부분]
-/// PlayerData 클래스에 구현된 메소드들을 호출하기만 하는 메소드들이 대부분이다.
+/// BattleDirector 객체가 플레이어 데이터에 상호작용을 하기 위해 필요한 인터페이스가 구현되어있다.<br/>
+/// [개선이 필요한 부분]<br/>
+/// PlayerData 클래스에 구현된 메소드들을 호출하기만 하는 단순전달 메소드들이 대부분이다. 구조체를 사용하거나, 모듈화수준을 높여야 한다.
 /// </summary>
 public class PlayerController : MonoBehaviour
 {
@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     private Image image;
     public PlayerData playerData;
 
+    //BattleDirector객체가 PlayerData객체 생성 전에 접근하는것을 방지하기 위해 
     private void Awake()
     {
         image = GetComponent<Image>();

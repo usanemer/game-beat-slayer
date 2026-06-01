@@ -11,7 +11,7 @@ using PlayerSpace;  // PlayerData, Status 등
 /// - 화면 시작시 특성 이미지가 그려진(미구현) 버튼 3개를 화면에 띄운다. <br/>
 ///      조건 : 3개에는 중복되거나, 이미 보유한 특성은 포함되지 않는다.<br/>
 /// - 선택된 특성은 플레이어의 특성 ID 리스트에 추가된다. 그리고 맵 화면으로 전환된다.</para>
-/// *미구현상태*
+/// 
 /// </summary>
 
 public class ChooseAbilityDirector : MonoBehaviour

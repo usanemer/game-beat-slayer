@@ -9,7 +9,7 @@ using TMPro;
 
 
 /// <summary>
-/// 전투 총괄 매니저 클래스.
+/// 전투 총괄 클래스.
 /// <para>[요약 설명]<br/>
 /// - 매 프레임 플레이어의 행동과 노트를 검사한다. 이 정보들로 데미지를 계산하고 적, 플레이어의 상태를 변경한다.<br/>
 /// - 그리고 상황에 맞게 UI를 배치, 수정한다.<br/>
@@ -37,7 +37,7 @@ public class BattleDirector : MonoBehaviour
     int currentTime = -180;//현재 시간. -180 => 시작전 3초의 대기. 
 
 
-    Element[,] PAD;
+    Element[,] PAD;//3x3 패드. 패드는 속성값이 저장되어있다.
 
     //UI-----------------------------------------------
     //시작 대기 텍스트
@@ -185,12 +185,14 @@ public class BattleDirector : MonoBehaviour
         }
     }
     /// <summary>
-    /// 패드를 초기화하는 함수
-    /// <para>[방법]<br/>
-    /// 1. 패드의 게임 오브젝트와 패드의 정보를 따로 관리한다. 유연성 증가와 메모리 절약을 위해 이 방법을 사용했다.<br/>
-    /// - 패드의 속성정보는 3x3이차원 배열로 관리<br/>
-    /// - 페드 오브젝트는 리스트로 관리<br/>
-    /// 2. 패드 오브젝트를 탐색할때 이름으로 탐색한다.큰 오버헤드가 발생하는방법이지만 개발을 쉽게 하기 위해서 이 방법을 택했다.</para>
+    /// 3x3 패드의 데이터 구조를 초기화하고, 대응하는 UI 블럭 및 조작 버튼 오브젝트를 할당합니다.
+    /// <para>
+    /// [설계 의도]<br/>
+    /// 1. 패드의 속성 정보(Data)와 게임 오브젝트(View)를 분리 관리함으로써 메모리를 절약하고 유연성을 확보했습니다.<br/>
+    /// 2. 빠른 기능 구현을 위해 런타임 이름 검색(GameObject.Find) 방식을 채택했습니다.<br/>
+    /// [한계점 및 개선안]<br/>
+    /// - 씬 전체를 탐색하는 GameObject.Find는 CPU 오버헤드가 커서 성능을 최적화가 필요합니다.
+    /// </para>
     /// </summary>
     void InitPad()
     {
@@ -202,7 +204,6 @@ public class BattleDirector : MonoBehaviour
         
 
         //패드 블럭 오브젝트를 탐색해서 리스트에 저장한다.
-        //이름으로 탐색하는 비효율적인 방법을 사용한다.
         for (int i = 0; i < 9; i++)
         {
             string BlockName = "Block" + i.ToString();
@@ -265,7 +266,7 @@ public class BattleDirector : MonoBehaviour
         UIUpdate();//UI업데이트
     }
     /// <summary>
-    /// 한 프레임에 발생하는 연산들. 게임의 로직
+    /// 한 프레임에대한 처리. 핵심 로직
     /// </summary>
     void OneFrameAction()
     {
@@ -344,7 +345,7 @@ public class BattleDirector : MonoBehaviour
     /// <summary>
     /// 데미지 계산.
     /// </summary>
-    void Trade()//딜교환 
+    void Trade()
     {
         print("trade");
         playerController.CalDamage(ref playerAction, enemyAction);
@@ -837,8 +838,13 @@ public class BattleDirector : MonoBehaviour
         }
     }
     /// <summary>
-    /// 노트 생성
-    /// 노트객체(EnemyAction)에 
+    /// 타임 테이블 데이터를 순회하며 스폰 타이밍에 도달한 적 행동(노트) 오브젝트를 동적으로 생성하고 초기화합니다.
+    /// <para>
+    /// [핵심 로직]<br/>
+    /// 1. 현재 프레임 타임(<c>currentTime</c>)과 노트 스폰 예비 시간(<c>noteSpawnTime</c>)을 고려하여 미리 노트를 씬에 배치합니다.<br/>
+    /// 2. 일반 상태와 피버 상태를 구분하여 노트의 속성(공격/약점)을 결정하고, 해당 속성에 해당하는 스프라이트를 UI에 바인딩합니다.<br/>
+    /// 3. 생성된 노트는 판정 및 생명주기 관리를 위해 FIFO 구조의 큐(<c>notes</c>)에 순차적으로 누적됩니다.
+    /// </para>
     /// </summary>
     void CreateNote() {
         if (timeTable.notes[noneInstanceNoteIndex].Time <= currentTime + noteSpawnTime)//생성 안된 노트가 생성 타이밍이 되었을때

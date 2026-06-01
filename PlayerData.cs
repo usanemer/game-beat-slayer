@@ -18,12 +18,12 @@ namespace PlayerSpace
     /// <para>[개선점]
     /// 문제: 데이터에 접근하는 모든 접근을 함수로 만들다 보니 코드가 복잡해졌다. 
     /// 재사용성이 줄고, 유지보수가 힘들어졌다.
-    /// 개선점: PlayerData를 구조체로 선언하거나, 소수의 메소드를 재사용성이 높게 만들어야한다.
+    /// 개선점: PlayerData를 구조체로 선언하거나, 소수의 메소드를 재사용성이 높게 만들어야한다.</para>
     /// </summary>
     public class PlayerData
     {
         public string Name;
-        public Status status;
+        public Status status;   //플레이어 스탯 구조체
 
         public List<int> abilitiesID;   //플레이어 소유 아이템 ID리스트
         public List<Ability> abilities; //ID를 이용해 생성한 아이템 객체

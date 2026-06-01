@@ -6,7 +6,7 @@ using TimeTableSpace;
 
 /// <summary>
 /// 적 제어 클래스.<br/>
-/// 사실상 적 데이터를 관리하는 기능만 존재한다. Enamy 클래스와 겹친다.<br/>
+/// 사실상 적 데이터를 관리하는 기능만 존재한다. Enemy 클래스와 기능이 겹친다는 문제가 존재한다.<br/>
 /// </summary>
 public class EnemyController : MonoBehaviour
 {
