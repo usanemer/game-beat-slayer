@@ -155,6 +155,7 @@ public class BattleDirector : MonoBehaviour
     // Update is called once perframe
     void Update()
     {
+        //매 프레임 발생하는 조건문 확인은 분기 예측에 의해 오버헤드가 거의 발생하지 않는다.
         if (!isStart)
         {
             if (Input.GetMouseButtonDown(0))//터치시 게임 시작
@@ -327,11 +328,12 @@ public class BattleDirector : MonoBehaviour
         }
         SetTimingnAction();//플레이어 행동 타이밍 계산
     }
-    EnemyAction GetEnemyAction() //적이 행동했을때 가장 가까운 노트 정보 추출. 노트가 적의 행동이다.
+
+    EnemyAction GetEnemyAction() //가장 가까운 노트 정보 추출. 노트가 적의 행동이다.
     {
         if (playerAction.actionType != PlayerActionType.None)//적 동작함
         {
-            GameObject note = notes.Peek().Item1;//가까운 note object  생성된 노트가 없는 상황은 GetPlayerAction에서 이미 처리함.
+            GameObject note = notes.Peek().Item1;//생성된 노트중 가장 히트라인에 가까운 노트. 생성된 노트가 없는 예외상황은 GetPlayerAction에서 이미 처리함.
             if (isFever)//피버상태일 경우 모든 노트를 약점으로 인식한다.
             {
                 note.GetComponent<NoteController>().enemyAction.enemyActionType = EnemyActionType.WeakPoint;
@@ -347,7 +349,6 @@ public class BattleDirector : MonoBehaviour
     /// </summary>
     void Trade()
     {
-        print("trade");
         playerController.CalDamage(ref playerAction, enemyAction);
         if (playerAction.actionType != PlayerActionType.None) {
             /*Debug.Log(
@@ -842,7 +843,7 @@ public class BattleDirector : MonoBehaviour
     /// <para>
     /// [핵심 로직]<br/>
     /// 1. 현재 프레임 타임(<c>currentTime</c>)과 노트 스폰 예비 시간(<c>noteSpawnTime</c>)을 고려하여 미리 노트를 씬에 배치합니다.<br/>
-    /// 2. 일반 상태와 피버 상태를 구분하여 노트의 속성(공격/약점)을 결정하고, 해당 속성에 해당하는 스프라이트를 UI에 바인딩합니다.<br/>
+    /// 2. 일반 상태와 피버 상태를 구분하여 노트의 속성(공격/약점)을 결정하고, 해당 속성에 해당하는 이미지를 UI에 바인딩합니다.<br/>
     /// 3. 생성된 노트는 판정 및 생명주기 관리를 위해 FIFO 구조의 큐(<c>notes</c>)에 순차적으로 누적됩니다.
     /// </para>
     /// </summary>
