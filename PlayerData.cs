@@ -97,7 +97,7 @@ namespace PlayerSpace
 
                     if (playerAction.actionType == PlayerActionType.Attack)//플레이어의 공격
                     {
-                        //공격력 계산
+                        //공격력 계산. (공격력 배수)x(상성 배수)x(기본공격력+추가공격력)
                         cal = cal * (status.originalAttackDamage + status.additionalAttackDamage) * status.multipleAttackDamage;
                         //치명타 계산
                         if (isCritical())
@@ -398,7 +398,12 @@ namespace PlayerSpace
         public bool isUP;//어떤 방향으로 회전했는가?
         public int RCNum;//몇번째 행/열
     }
-    //플레이어 행동 종류
+    /// <summary>
+    /// 플레이어 행동 열거형<br/>
+    /// Attack, Block, Idle, None
+    /// </summary>
+
+
     public enum PlayerActionType
     {
         Attack, Block, Idle, None
